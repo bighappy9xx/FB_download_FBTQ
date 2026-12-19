@@ -107,10 +107,10 @@ async function checkServerHealth() {
     return false;
   }
 
-  setStatus("", "Đang kiểm tra...");
+  setStatus("", "Đang kết nối server...");
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
+    const timer = setTimeout(() => controller.abort(), 45000);
     const res = await fetch(`${activeApiUrl}/health`, { signal: controller.signal });
     clearTimeout(timer);
 

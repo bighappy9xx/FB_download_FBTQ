@@ -41,7 +41,7 @@ class InfoRequest(BaseModel):
     url: str
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health_check():
     ffmpeg_available = shutil.which("ffmpeg") is not None
     return {

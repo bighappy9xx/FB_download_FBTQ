@@ -11,8 +11,6 @@ Giao diện tải video Facebook giống SnapFacebook, tối giản chỉ để 
 ---
 
 ## Bước 2: Tạo Backend miễn phí (1-Click, không cần biết code)
-GitHub Pages chỉ chạy giao diện web tĩnh, nên cần 1 link Backend xử lý tải & ghép video 2K/4K. Đã có sẵn file `render.yaml` tự động hóa hoàn toàn:
-
 1. Bấm vào link này:
    👉 **[Deploy to Render (1-Click)](https://render.com/deploy?repo=https://github.com/bighappy9xx/FB_download_FBTQ)**
 2. Đăng nhập bằng tài khoản GitHub của bạn → bấm **Apply**.
@@ -24,4 +22,16 @@ GitHub Pages chỉ chạy giao diện web tĩnh, nên cần 1 link Backend xử 
      "officeName": "SnapFB"
    }
    ```
-Từ đó trở đi, toàn bộ nhân sự văn phòng chỉ cần mở `https://bighappy9xx.github.io/FB_download_FBTQ/` là tải được ngay!
+
+---
+
+## Bước 3: Giữ Render luôn thức 24/7 bằng UptimeRobot (Miễn phí)
+Render gói Free sẽ ngủ sau 15 phút không dùng. Để giữ server luôn thức:
+1. Vào [uptimerobot.com](https://uptimerobot.com/) → đăng ký/đăng nhập tài khoản miễn phí.
+2. Bấm **+ Add New Monitor**:
+   - **Monitor Type**: `HTTP(s)`
+   - **Friendly Name**: `SnapFB Backend`
+   - **URL (or IP)**: `https://snapfb-backend-xxxx.onrender.com/health` *(thay bằng link Render của bạn)*
+   - **Monitoring Interval**: `5 minutes`
+3. Bấm **Create Monitor**.
+   *(Backend đã hỗ trợ sẵn cả `GET` và `HEAD` trên `/health` để UptimeRobot ping thành công 100%.)*
