@@ -40,8 +40,15 @@
         <button id="close-settings-btn" class="close-btn" type="button">&times;</button>
       </div>
       <p class="modal-desc">
-        Nhập URL Backend (`yt-dlp` + `ffmpeg`) để tải & ghép video FHD/2K/4K (ví dụ: <code>http://localhost:8000</code> hoặc domain Render/Cloudflare Tunnel).
-        Admin có thể điền sẵn vào file <code>config.json</code>.
+        Nếu chưa có Backend, bấm nút dưới đây để tạo miễn phí trong 1 phút bằng tài khoản GitHub (không cần biết code):
+      </p>
+      <p style="margin-bottom: 14px;">
+        <a href="https://render.com/deploy?repo=https://github.com/bighappy9xx/FB_download_FBTQ" target="_blank" rel="noopener" class="btn-blue" style="display:inline-block;text-decoration:none;">
+          Tạo Backend miễn phí (1-Click Render)
+        </a>
+      </p>
+      <p class="modal-desc">
+        Sau khi tạo xong, dán URL (dạng <code>https://snapfb-backend.onrender.com</code>) vào ô dưới hoặc điền vào file <code>config.json</code>:
       </p>
       <input id="api-url-input" class="modal-input" type="url" placeholder="https://your-backend.onrender.com" />
       <div class="modal-actions">
