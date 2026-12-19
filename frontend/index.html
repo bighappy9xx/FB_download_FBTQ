@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB Video Downloader — Tải Video Facebook FHD / 2K / 4K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="app-title">FB Video Downloader</h1>
+          <p class="subtitle">Tải video Facebook chất lượng cao nhất (FHD · 2K · 4K)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="server-status" class="status-pill status-checking" title="Trạng thái kết nối Backend API">
+          <span class="status-dot"></span>
+          <span id="server-status-text">Đang kiểm tra server...</span>
+        </div>
+        <button id="toggle-settings-btn" class="btn-icon" type="button" title="Cấu hình Backend Server">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Server Configuration Panel -->
+    <section id="settings-panel" class="card settings-panel hidden">
+      <div class="settings-header">
+        <h2>Cấu hình Backend Server</h2>
+        <button id="close-settings-btn" class="btn-text" type="button">Đóng</button>
+      </div>
+      <p class="settings-desc">
+        GitHub Pages chỉ chạy giao diện tĩnh. Nhập địa chỉ Backend API (ví dụ: <code>http://localhost:8000</code> hoặc domain Render / Cloudflare Tunnel của văn phòng).
+        Admin có thể điền sẵn vào file <code>frontend/config.json</code> để nhân sự dùng ngay không cần nhập lại.
+      </p>
+      <div class="settings-row">
+        <input id="api-url-input" type="url" placeholder="https://your-backend-api.onrender.com" />
+        <button id="save-api-btn" class="btn-primary" type="button">Lưu & Kiểm tra</button>
+        <button id="reset-api-btn" class="btn-secondary" type="button">Mặc định</button>
+      </div>
+    </section>
+
+    <!-- Main Input Card -->
+    <main>
+      <section class="card search-card">
+        <form id="analyze-form" class="input-group">
+          <div class="input-wrapper">
+            <input
+              id="fb-url-input"
+              type="url"
+              placeholder="Dán link video, Reels hoặc Watch Facebook tại đây (ví dụ: https://www.facebook.com/...)"
+              autocomplete="off"
+              required
+            />
+            <button id="paste-btn" class="btn-paste" type="button" title="Dán từ clipboard">Dán</button>
+          </div>
+          <button id="analyze-btn" class="btn-primary btn-analyze" type="submit">
+            <span class="btn-label">Phân tích video</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div id="alert-box" class="alert hidden" role="alert"></div>
+      </section>
+
+      <!-- Result Card -->
+      <section id="result-card" class="card result-card hidden">
+        <div class="video-overview">
+          <div class="thumb-wrap">
+            <img id="video-thumb" src="" alt="Thumbnail video" />
+            <span id="video-duration" class="duration-badge hidden">00:00</span>
+          </div>
+          <div class="video-meta">
+            <div class="meta-badges">
+              <span id="highest-badge" class="quality-badge badge-4k">4K</span>
+              <span id="video-uploader" class="uploader-name">Facebook</span>
+            </div>
+            <h2 id="video-title" class="video-title">Tiêu đề video</h2>
+
+            <div class="quick-download">
+              <button id="download-best-btn" class="btn-primary btn-best" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="download-best-label">Tải chất lượng cao nhất</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="formats-section">
+          <h3>Tùy chọn độ phân giải</h3>
+          <div id="formats-list" class="formats-grid"></div>
+        </div>
+      </section>
+
+      <!-- Recent History -->
+      <section id="history-section" class="card history-card hidden">
+        <div class="history-header">
+          <h3>Đã phân tích gần đây</h3>
+          <button id="clear-history-btn" class="btn-text" type="button">Xóa lịch sử</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Công cụ nội bộ văn phòng · Hỗ trợ tự động ghép hình & tiếng chuẩn MP4 cho FHD, 2K, 4K</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
